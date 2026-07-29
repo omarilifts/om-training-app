@@ -469,15 +469,17 @@ def service_worker():
 
 # ── Run ──────────────────────────────────────────────────────────────────────
 
+# Auto-create tables and seed admin on every startup (for Railway)
+with app.app_context():
+    db.create_all()
+    if not User.query.filter_by(username="omarion").first():
+        admin = User(username="omarion", name="Omarion", is_admin=True)
+        admin.set_password("admin123")
+        db.session.add(admin)
+        db.session.commit()
+        print("✅ Created admin: omarion / admin123")
+
 if __name__ == "__main__":
-    with app.app_context():
-        db.create_all()
-        if not User.query.filter_by(username="omarion").first():
-            admin = User(username="omarion", name="Omarion", is_admin=True)
-            admin.set_password("admin123")
-            db.session.add(admin)
-            db.session.commit()
-            print("✅ Created admin: omarion / admin123")
     port = int(os.environ.get("PORT", 8080))
     debug = os.environ.get("FLASK_ENV") == "development"
     app.run(host="0.0.0.0", port=port, debug=debug)
