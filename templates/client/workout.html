@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}My Workout{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>🏋️ My Workout</h1>
+</div>
+
+{% if plan %}
+<div class="card">
+  <h2>{{ plan.title }}</h2>
+  {% if plan.description %}
+    <p class="plan-desc">{{ plan.description }}</p>
+  {% endif %}
+  <p class="plan-meta"><small>Assigned by {{ plan.creator.name }}</small></p>
+</div>
+
+{% set days = plan.exercises|map(attribute='day')|unique|list %}
+{% for day in days %}
+<div class="card day-card">
+  <h3 class="day-header">📌 {{ day }}</h3>
+  <table class="exercise-table">
+    <thead>
+      <tr>
+        <th>Exercise</th>
+        <th>Sets</th>
+        <th>Reps</th>
+        <th>Weight</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for ex in plan.exercises if ex.day == day %}
+      <tr>
+        <td><strong>{{ ex.name }}</strong></td>
+        <td>{{ ex.sets }}</td>
+        <td>{{ ex.reps }}</td>
+        <td>{{ ex.weight or '—' }}</td>
+      </tr>
+      {% if ex.notes %}
+      <tr class="notes-row">
+        <td colspan="4"><small>💡 {{ ex.notes }}</small></td>
+      </tr>
+      {% endif %}
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endfor %}
+{% else %}
+<div class="card">
+  <p class="empty-state">No active workout plan yet. Check with your trainer!</p>
+</div>
+{% endif %}
+{% endblock %}

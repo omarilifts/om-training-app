@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>👋 Welcome, {{ current_user.name }}</h1>
+  <p class="subtitle">Admin Dashboard</p>
+</div>
+
+<div class="grid-2">
+  <a href="/admin/clients" class="card card-link">
+    <div class="card-icon">👥</div>
+    <h3>My Clients</h3>
+    <p>Manage clients, view progress</p>
+  </a>
+</div>
+
+<div class="card" style="margin-top: 1rem;">
+  <h3>📋 Quick Actions</h3>
+  <ul class="action-list">
+    <li><a href="/admin/clients">➕ Add or manage clients</a></li>
+    <li><a href="/admin/clients">📋 Create workout plans</a></li>
+    <li><a href="/admin/clients">📈 Check client progress</a></li>
+  </ul>
+</div>
+{% endblock %}

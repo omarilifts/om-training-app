@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Diet Log{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>🍽️ Diet Log</h1>
+  <form method="GET" class="date-picker-form">
+    <input type="date" name="date" value="{{ selected_date }}" max="{{ today }}"
+           onchange="this.form.submit()" class="date-input">
+  </form>
+</div>
+
+{% if meals %}
+<div class="card">
+  <h3>📊 Daily Totals</h3>
+  <div class="macro-bar">
+    <div class="macro-item calories">
+      <span class="macro-label">Calories</span>
+      <span class="macro-value">{{ totals.calories }}</span>
+    </div>
+    <div class="macro-item protein">
+      <span class="macro-label">Protein</span>
+      <span class="macro-value">{{ "%.0f"|format(totals.protein) }}g</span>
+    </div>
+    <div class="macro-item carbs">
+      <span class="macro-label">Carbs</span>
+      <span class="macro-value">{{ "%.0f"|format(totals.carbs) }}g</span>
+    </div>
+    <div class="macro-item fat">
+      <span class="macro-label">Fat</span>
+      <span class="macro-value">{{ "%.0f"|format(totals.fat) }}g</span>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>📝 Meals</h3>
+  {% for meal in meals %}
+  <div class="meal-row">
+    <div class="meal-header">
+      <strong>{{ meal.meal_name }}</strong>
+      <form method="POST" action="/diet/{{ meal.id }}/delete?date={{ selected_date }}" style="display:inline"
+            onsubmit="return confirm('Delete this meal?');">
+        <button type="submit" class="btn-danger btn-sm">✕</button>
+      </form>
+    </div>
+    <div class="meal-macros">
+      <span>{{ meal.calories }} cal</span>
+      <span>P: {{ "%.0f"|format(meal.protein) }}g</span>
+      <span>C: {{ "%.0f"|format(meal.carbs) }}g</span>
+      <span>F: {{ "%.0f"|format(meal.fat) }}g</span>
+    </div>
+    {% if meal.notes %}
+    <small class="meal-notes">{{ meal.notes }}</small>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="card">
+  <p class="empty-state">No meals logged for this day.</p>
+</div>
+{% endif %}
+
+<div class="card">
+  <h3>➕ Log a Meal</h3>
+  <form method="POST">
+    <input type="hidden" name="date" value="{{ selected_date }}">
+    <input type="text" name="meal_name" placeholder="Meal name (e.g. Chicken Rice Bowl)" required>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Calories</label>
+        <input type="number" name="calories" value="0" min="0">
+      </div>
+      <div class="form-group">
+        <label>Protein (g)</label>
+        <input type="number" name="protein" value="0" min="0" step="0.1">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Carbs (g)</label>
+        <input type="number" name="carbs" value="0" min="0" step="0.1">
+      </div>
+      <div class="form-group">
+        <label>Fat (g)</label>
+        <input type="number" name="fat" value="0" min="0" step="0.1">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Notes</label>
+      <input type="text" name="notes" placeholder="Optional notes...">
+    </div>
+    <button type="submit" class="btn-primary">Log Meal</button>
+  </form>
+</div>
+{% endblock %}

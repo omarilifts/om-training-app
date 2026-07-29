@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}{{ client.name }} — Progress{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>📈 {{ client.name }} — Progress</h1>
+  <a href="/admin/clients/{{ client.id }}" class="btn-secondary btn-sm">← Back</a>
+</div>
+
+{% if logs %}
+<div class="card">
+  <h3>⚖️ Weight & Measurements</h3>
+  <div class="table-wrap">
+    <table class="progress-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Weight</th>
+          <th>BF%</th>
+          <th>Chest</th>
+          <th>Waist</th>
+          <th>Arms</th>
+          <th>Thighs</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for log in logs %}
+        <tr>
+          <td>{{ log.date }}</td>
+          <td>{{ log.weight or '—' }}</td>
+          <td>{{ log.body_fat or '—' }}</td>
+          <td>{{ log.chest or '—' }}</td>
+          <td>{{ log.waist or '—' }}</td>
+          <td>{{ log.arms or '—' }}</td>
+          <td>{{ log.thighs or '—' }}</td>
+          <td><small>{{ log.notes }}</small></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% else %}
+<div class="card">
+  <p class="empty-state">No progress logs yet. They'll show up here once the client logs them.</p>
+</div>
+{% endif %}
+
+{% if meals %}
+<div class="card">
+  <h3>🍽️ Recent Meals</h3>
+  <div class="table-wrap">
+    <table class="meal-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Meal</th>
+          <th>Cal</th>
+          <th>P</th>
+          <th>C</th>
+          <th>F</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in meals %}
+        <tr>
+          <td>{{ m.date }}</td>
+          <td>{{ m.meal_name }}</td>
+          <td>{{ m.calories }}</td>
+          <td>{{ m.protein }}</td>
+          <td>{{ m.carbs }}</td>
+          <td>{{ m.fat }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

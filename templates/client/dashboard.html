@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>👋 Welcome, {{ current_user.name }}</h1>
+</div>
+
+<div class="grid-3">
+  <a href="/my-workout" class="card card-link">
+    <div class="card-icon">🏋️</div>
+    <h3>Today's Workout</h3>
+    <p>View your plan</p>
+  </a>
+  <a href="/diet" class="card card-link">
+    <div class="card-icon">🍽️</div>
+    <h3>Diet Log</h3>
+    <p>Track your meals</p>
+  </a>
+  <a href="/progress" class="card card-link">
+    <div class="card-icon">📈</div>
+    <h3>Progress</h3>
+    <p>Log weight & measurements</p>
+  </a>
+</div>
+{% endblock %}

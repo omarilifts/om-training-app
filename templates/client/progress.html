@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Progress{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>📈 Progress</h1>
+</div>
+
+<div class="card">
+  <h3>📝 Log Today's Stats</h3>
+  <form method="POST">
+    <div class="form-row">
+      <div class="form-group">
+        <label>Date</label>
+        <input type="date" name="date" value="{{ today }}" max="{{ today }}">
+      </div>
+      <div class="form-group">
+        <label>Weight (lbs)</label>
+        <input type="number" name="weight" step="0.1" placeholder="e.g. 185">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Body Fat %</label>
+        <input type="number" name="body_fat" step="0.1" placeholder="e.g. 12">
+      </div>
+      <div class="form-group">
+        <label>Chest (in)</label>
+        <input type="number" name="chest" step="0.1" placeholder="e.g. 44">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Waist (in)</label>
+        <input type="number" name="waist" step="0.1" placeholder="e.g. 32">
+      </div>
+      <div class="form-group">
+        <label>Arms (in)</label>
+        <input type="number" name="arms" step="0.1" placeholder="e.g. 16">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Thighs (in)</label>
+      <input type="number" name="thighs" step="0.1" placeholder="e.g. 24">
+    </div>
+    <div class="form-group">
+      <label>Notes</label>
+      <textarea name="notes" rows="2" placeholder="How you feel, PRs, etc."></textarea>
+    </div>
+    <button type="submit" class="btn-primary">Log Progress</button>
+  </form>
+</div>
+
+{% if logs %}
+<div class="card">
+  <h3>📊 History</h3>
+  <div class="table-wrap">
+    <table class="progress-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Weight</th>
+          <th>BF%</th>
+          <th>Chest</th>
+          <th>Waist</th>
+          <th>Arms</th>
+          <th>Thighs</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for log in logs %}
+        <tr>
+          <td>{{ log.date }}</td>
+          <td>{{ log.weight or '—' }}</td>
+          <td>{{ log.body_fat or '—' }}</td>
+          <td>{{ log.chest or '—' }}</td>
+          <td>{{ log.waist or '—' }}</td>
+          <td>{{ log.arms or '—' }}</td>
+          <td>{{ log.thighs or '—' }}</td>
+          <td><small>{{ log.notes }}</small></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

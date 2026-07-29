@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}My Clients{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>👥 My Clients</h1>
+</div>
+
+<div class="card">
+  <h3>➕ Add New Client</h3>
+  <form method="POST" action="/admin/clients/add">
+    <input type="text" name="name" placeholder="Client name (e.g. John Smith)" required>
+    <input type="text" name="username" placeholder="Username (e.g. john)" required>
+    <input type="text" name="password" placeholder="Password (default: changeme123)">
+    <button type="submit" class="btn-primary">Add Client</button>
+  </form>
+</div>
+
+<div class="card">
+  <h3>📋 Your Clients</h3>
+  {% if clients %}
+    {% for c in clients %}
+    <div class="client-row">
+      <a href="/admin/clients/{{ c.id }}" class="client-name">
+        <strong>{{ c.name }}</strong>
+        <small>@{{ c.username }}</small>
+      </a>
+      <form method="POST" action="/admin/clients/{{ c.id }}/delete" 
+            onsubmit="return confirm('Delete {{ c.name }}? This also deletes their data.');"
+            style="display:inline">
+        <button type="submit" class="btn-danger btn-sm">Delete</button>
+      </form>
+    </div>
+    {% endfor %}
+  {% else %}
+    <p class="empty-state">No clients yet. Add your first one above!</p>
+  {% endif %}
+</div>
+{% endblock %}

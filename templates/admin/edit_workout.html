@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Edit: {{ plan.title }}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>📋 {{ plan.title }}</h1>
+  <a href="/admin/clients/{{ plan.client_id }}" class="btn-secondary btn-sm">← Back to Client</a>
+</div>
+
+<div class="card">
+  <form method="POST">
+    <label>Plan Title</label>
+    <input type="text" name="title" value="{{ plan.title }}" required>
+    <label>Description</label>
+    <textarea name="description" rows="2">{{ plan.description }}</textarea>
+    <button type="submit" class="btn-primary">Update Plan</button>
+  </form>
+</div>
+
+<div class="card">
+  <h3>➕ Add Exercise</h3>
+  <form method="POST" action="/admin/workouts/{{ plan.id }}/add-exercise">
+    <div class="form-row">
+      <div class="form-group">
+        <label>Day</label>
+        <input type="text" name="day" placeholder="e.g. Push Day, Monday" required>
+      </div>
+      <div class="form-group">
+        <label>Exercise</label>
+        <input type="text" name="name" placeholder="e.g. Bench Press" required>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Sets</label>
+        <input type="number" name="sets" value="3" min="1">
+      </div>
+      <div class="form-group">
+        <label>Reps</label>
+        <input type="text" name="reps" value="8-12" placeholder="8-12, AMRAP, 5x5">
+      </div>
+      <div class="form-group">
+        <label>Weight</label>
+        <input type="text" name="weight" placeholder="185, BW, etc.">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Notes</label>
+      <input type="text" name="notes" placeholder="Form cues, rest times...">
+    </div>
+    <button type="submit" class="btn-primary">Add Exercise</button>
+  </form>
+</div>
+
+<div class="card">
+  <h3>🏋️ Exercises</h3>
+  {% if plan.exercises %}
+    {% set days = plan.exercises|map(attribute='day')|unique|list %}
+    {% for day in days %}
+    <div class="day-section">
+      <h4 class="day-header">📌 {{ day }}</h4>
+      <table class="exercise-table">
+        <thead>
+          <tr>
+            <th>Exercise</th>
+            <th>Sets</th>
+            <th>Reps</th>
+            <th>Weight</th>
+            <th>Notes</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for ex in plan.exercises if ex.day == day %}
+          <tr>
+            <td><strong>{{ ex.name }}</strong></td>
+            <td>{{ ex.sets }}</td>
+            <td>{{ ex.reps }}</td>
+            <td>{{ ex.weight }}</td>
+            <td><small>{{ ex.notes }}</small></td>
+            <td>
+              <form method="POST" action="/admin/exercises/{{ ex.id }}/delete" style="display:inline"
+                    onsubmit="return confirm('Delete {{ ex.name }}?');">
+                <button type="submit" class="btn-danger btn-sm">✕</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endfor %}
+  {% else %}
+    <p class="empty-state">No exercises yet. Fill out the form above to add them!</p>
+  {% endif %}
+</div>
+{% endblock %}

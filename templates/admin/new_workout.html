@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}New Workout{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>📋 New Workout Plan</h1>
+  <p class="subtitle">For: <strong>{{ client.name }}</strong></p>
+</div>
+
+<div class="card">
+  <form method="POST">
+    <label>Plan Title</label>
+    <input type="text" name="title" placeholder="e.g. Push/Pull/Legs — Phase 1" required>
+
+    <label>Description (optional)</label>
+    <textarea name="description" placeholder="Goals, schedule notes, etc." rows="3"></textarea>
+
+    <button type="submit" class="btn-primary">Create Plan → Add Exercises</button>
+  </form>
+</div>
+{% endblock %}
