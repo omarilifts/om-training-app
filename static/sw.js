@@ -1,4 +1,4 @@
-const CACHE_NAME = 'om-training-v1';
+const CACHE_NAME = 'om-training-v2';
 
 const STATIC_ASSETS = [
   '/',
